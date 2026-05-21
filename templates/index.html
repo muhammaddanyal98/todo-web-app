@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+</head>
+<body>
+
+<h1>My To-Do App</h1>
+
+<!-- SEARCH -->
+<form method="get">
+    <input type="text" name="search" placeholder="Search tasks">
+    <button>Search</button>
+</form>
+
+<br>
+
+<!-- ADD -->
+<form action="/add" method="post">
+    <input type="text" name="task" placeholder="Enter task">
+    <button>Add</button>
+</form>
+
+<hr>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            {% if task.done %}
+                <s>{{ task.name }}</s>
+            {% else %}
+                {{ task.name }}
+            {% endif %}
+
+            <!-- COMPLETE -->
+            <a href="/toggle/{{ task.id }}">✔</a>
+
+            <!-- DELETE -->
+            <a href="/delete/{{ task.id }}">❌</a>
+
+            <!-- EDIT -->
+            <form action="/edit/{{ task.id }}" method="post" style="display:inline;">
+                <input type="text" name="new_name" placeholder="Edit">
+                <button>Save</button>
+            </form>
+
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
